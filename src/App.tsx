@@ -55,13 +55,18 @@ export default function App() {
 
           {/* Desktop Nav */}
           <div className="hidden md:flex gap-8 items-center">
-            {["Services", "About", "Diagnosis", "Contact"].map((item) => (
+            {[
+              { label: "Usługi", href: "#uslugi" },
+              { label: "O nas", href: "#o-nas" },
+              { label: "Diagnostyka", href: "#diagnostyka" },
+              { label: "Kontakt", href: "#kontakt" }
+            ].map((item) => (
               <a 
-                key={item} 
-                href={`#${item.toLowerCase()}`}
+                key={item.label} 
+                href={item.href}
                 className="font-ui text-sm font-semibold uppercase tracking-wider text-text-secondary hover:text-accent-orange transition-colors"
               >
-                {item}
+                {item.label}
               </a>
             ))}
             <a 
@@ -88,14 +93,19 @@ export default function App() {
             animate={{ opacity: 1, y: 0 }}
             className="md:hidden absolute top-full left-0 right-0 bg-bg-card border-b border-border-dark p-6 flex flex-col gap-4"
           >
-            {["Services", "About", "Diagnosis", "Contact"].map((item) => (
+            {[
+              { label: "Usługi", href: "#uslugi" },
+              { label: "O nas", href: "#o-nas" },
+              { label: "Diagnostyka", href: "#diagnostyka" },
+              { label: "Kontakt", href: "#kontakt" }
+            ].map((item) => (
               <a 
-                key={item} 
-                href={`#${item.toLowerCase()}`}
+                key={item.label} 
+                href={item.href}
                 className="font-ui text-lg font-bold uppercase text-text-primary"
                 onClick={() => setIsMenuOpen(false)}
               >
-                {item}
+                {item.label}
               </a>
             ))}
             <a 
@@ -146,13 +156,13 @@ export default function App() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <a 
-                  href="#contact" 
+                  href="#kontakt" 
                   className="bg-accent-orange hover:bg-accent-orange-dark text-white px-10 py-5 font-display text-lg font-bold tracking-widest uppercase transition-all flex items-center justify-center gap-3 orange-glow-strong"
                 >
                   UMÓW WIZYTĘ <ChevronRight size={20} />
                 </a>
                 <a 
-                  href="#services" 
+                  href="#uslugi" 
                   className="border border-white/20 hover:border-accent-orange text-white px-10 py-5 font-display text-lg font-bold tracking-widest uppercase transition-all flex items-center justify-center gap-3 backdrop-blur-sm"
                 >
                   NASZE USŁUGI
@@ -178,7 +188,7 @@ export default function App() {
         </section>
 
         {/* Services Grid */}
-        <section id="services" className="py-24 bg-bg-secondary">
+        <section id="uslugi" className="py-24 bg-bg-secondary">
           <div className="max-w-7xl mx-auto px-4">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 md:mb-16 gap-6">
               <div>
@@ -247,7 +257,7 @@ export default function App() {
         </section>
 
         {/* Why Us / About */}
-        <section id="about" className="py-24 relative overflow-hidden">
+        <section id="o-nas" className="py-24 relative overflow-hidden">
           <div className="bg-metal absolute inset-0 -z-10" />
           <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <motion.div
@@ -305,7 +315,7 @@ export default function App() {
         </section>
 
         {/* Diagnosis Section */}
-        <section id="diagnosis" className="py-20 md:py-24 bg-bg-dark border-y border-border-dark">
+        <section id="diagnostyka" className="py-20 md:py-24 bg-bg-dark border-y border-border-dark">
           <div className="max-w-7xl mx-auto px-4 text-center">
             <span className="font-display text-accent-orange uppercase tracking-[0.2em] text-xs font-bold mb-3 block">
               Coś stuka? Coś puka?
@@ -330,7 +340,7 @@ export default function App() {
         </section>
 
         {/* Contact Section */}
-        <section id="contact" className="py-24 bg-bg-primary relative overflow-hidden">
+        <section id="kontakt" className="py-24 bg-bg-primary relative overflow-hidden">
           <div className="bg-carbon absolute inset-0 opacity-10" />
           <div className="max-w-7xl mx-auto px-4 relative z-10">
              <div className="max-w-4xl mx-auto">
