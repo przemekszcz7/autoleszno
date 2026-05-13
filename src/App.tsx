@@ -16,7 +16,8 @@ import {
   Menu,
   X,
   Gauge,
-  Cpu
+  Cpu,
+  Facebook
 } from "lucide-react";
 import { useState, useEffect } from "react";
 
@@ -401,12 +402,15 @@ export default function App() {
             </div>
 
             <div className="flex gap-6 items-center">
-              {/* Fake Socials */}
-              {["FB", "IG", "YT"].map(soc => (
-                <a key={soc} href="#" className="w-10 h-10 border border-white/10 flex items-center justify-center hover:border-accent-orange text-text-muted hover:text-white transition-all">
-                  {soc}
-                </a>
-              ))}
+              <a 
+                href="https://www.facebook.com/profile.php?id=61563670742747" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="w-12 h-12 border border-white/10 flex items-center justify-center hover:border-accent-orange text-text-muted hover:text-white transition-all orange-glow"
+                aria-label="Facebook"
+              >
+                <Facebook size={24} />
+              </a>
             </div>
           </div>
 
